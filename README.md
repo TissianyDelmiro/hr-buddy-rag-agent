@@ -1,140 +1,97 @@
-# Guia de Configuração de Credenciais - Workflows n8n
+# 🤖 HR Buddy — Agente de RH com RAG no Telegram
 
-Este documento lista todos os placeholders que precisam ser substituídos nos arquivos JSON sanitizados antes de importar os workflows no n8n.
+HR Buddy é um agente conversacional de Recursos Humanos construído no n8n, integrado ao Telegram. Ele responde dúvidas de colaboradores sobre políticas internas, férias e banco de horas em linguagem natural — sem depender de um humano disponível no outro lado.
 
-## 📋 Lista Completa de Placeholders
+Desenvolvido como projeto final da **ONE | Imersão Agentes de IA** (Alura + Oracle Next Education).
 
-### 🔧 Arquivo: Alura-aula1-SANITIZED.json
+<img width="1690" height="801" alt="projetofinalMeu" src="https://github.com/user-attachments/assets/8730e997-61f6-4164-8e20-7b75ccecb88e" />
 
-Este workflow faz o carregamento de documentos para um vector store usando embeddings Cohere.
+<img width="1765" height="799" alt="aula1(1)" src="https://github.com/user-attachments/assets/fcf2740e-86be-46df-b1fb-84e2b5669b49" />
 
-| Placeholder | Localização | Descrição |
-|------------|-------------|-----------|
-| `YOUR_COHERE_CREDENTIAL_ID` | `credentials.cohereApi.id` | ID da credencial Cohere no n8n (será gerado automaticamente ao configurar) |
-| `YOUR_COHERE_CREDENTIAL_NAME` | `credentials.cohereApi.name` | Nome da credencial Cohere (ex: "Cohere account") |
-| `YOUR_VERSION_ID` | `versionId` | ID da versão do workflow (será gerado automaticamente pelo n8n) |
-| `YOUR_N8N_INSTANCE_ID` | `meta.instanceId` | ID único da sua instância n8n (encontre em Configurações > Sobre) |
-| `YOUR_WORKFLOW_ID` | `id` | ID do workflow (será gerado automaticamente ao importar) |
-
-**API Key necessária:** 
-- **Cohere API Key** - Obtenha em https://dashboard.cohere.com/api-keys
 
 ---
 
-### 🤖 Arquivo: Final-Melhorado-SANITIZED.json
+## ✨ Funcionalidades
 
-Este workflow implementa um chatbot de RH integrado ao Telegram, com IA, banco de dados MySQL e logs no Google Sheets.
-
-| Placeholder | Localização | Descrição |
-|------------|-------------|-----------|
-| `YOUR_TELEGRAM_CREDENTIAL_ID` | `credentials.telegramApi.id` (múltiplos nodes) | ID da credencial do Telegram Bot no n8n |
-| `YOUR_TELEGRAM_BOT_NAME` | `credentials.telegramApi.name` (múltiplos nodes) | Nome da credencial (ex: "chocolatech") |
-| `YOUR_TELEGRAM_WEBHOOK_ID_1` | Node "Mensagem de boas-vindas" | Webhook ID gerado pelo n8n para este node |
-| `YOUR_TELEGRAM_WEBHOOK_ID_2` | Node "Aviso só texto" | Webhook ID gerado pelo n8n para este node |
-| `YOUR_TELEGRAM_WEBHOOK_ID_3` | Node "Ação digitando" | Webhook ID gerado pelo n8n para este node |
-| `YOUR_TELEGRAM_WEBHOOK_ID_4` | Node "Mensagem de erro" | Webhook ID gerado pelo n8n para este node |
-| `YOUR_TELEGRAM_WEBHOOK_ID_5` | Node "Telegram Trigger1" | Webhook ID gerado pelo n8n para este node |
-| `YOUR_TELEGRAM_WEBHOOK_ID_6` | Node "Send a text message1" | Webhook ID gerado pelo n8n para este node |
-| `YOUR_GOOGLE_SHEET_ID` | Node "Log Conversas" - documentId | ID da planilha Google Sheets (encontre na URL: docs.google.com/spreadsheets/d/**SEU_ID**/) |
-| `YOUR_GOOGLE_SHEETS_CREDENTIAL_ID` | `credentials.googleSheetsOAuth2Api.id` | ID da credencial Google Sheets OAuth2 no n8n |
-| `YOUR_GOOGLE_SHEETS_CREDENTIAL_NAME` | `credentials.googleSheetsOAuth2Api.name` | Nome da credencial (ex: "teste.n8n") |
-| `YOUR_COHERE_CREDENTIAL_ID` | `credentials.cohereApi.id` (múltiplos nodes) | ID da credencial Cohere no n8n |
-| `YOUR_COHERE_CREDENTIAL_NAME` | `credentials.cohereApi.name` (múltiplos nodes) | Nome da credencial Cohere |
-| `YOUR_MYSQL_CREDENTIAL_ID` | `credentials.mySql.id` | ID da credencial MySQL no n8n |
-| `YOUR_MYSQL_CREDENTIAL_NAME` | `credentials.mySql.name` | Nome da credencial MySQL (ex: "MySQL account") |
-| `YOUR_VERSION_ID` | `versionId` | ID da versão do workflow (gerado automaticamente) |
-| `YOUR_N8N_INSTANCE_ID` | `meta.instanceId` | ID da sua instância n8n |
-| `YOUR_WORKFLOW_ID` | `id` | ID do workflow (gerado automaticamente) |
-
-**Credenciais necessárias:**
-- **Telegram Bot Token** - Crie um bot via [@BotFather](https://t.me/botfather) no Telegram
-- **Cohere API Key** - Obtenha em https://dashboard.cohere.com/api-keys
-- **Google Sheets OAuth2** - Configure OAuth2 no Google Cloud Console
-- **MySQL** - Host, porta, usuário, senha e nome do banco de dados
+- 💬 Respostas em linguagem natural via Telegram
+- 📚 RAG (Retrieval-Augmented Generation) com manual interno da empresa
+- 🧠 Memória de conversa por sessão
+- 🗃️ Consulta em tempo real ao banco de dados MySQL (férias, banco de horas)
+- 📊 Log automático de todas as conversas no Google Sheets
+- ⚠️ Tratamento de erros com mensagem amigável ao usuário
+- 🚦 Validação de input (recusa mensagens não textuais)
 
 ---
 
-## 🚀 Instruções de Configuração
+## 🏗️ Arquitetura do Fluxo
 
-### Passo 1: Configure as Credenciais no n8n
-
-Antes de importar os workflows, configure as seguintes credenciais no n8n:
-
-#### Para Telegram:
-1. Vá em **Credentials** > **New**
-2. Escolha **Telegram API**
-3. Cole o **Bot Token** obtido do @BotFather
-4. Salve e anote o nome da credencial
-
-#### Para Cohere:
-1. Vá em **Credentials** > **New**
-2. Escolha **Cohere API**
-3. Cole sua **API Key** do Cohere
-4. Salve e anote o nome da credencial
-
-#### Para Google Sheets:
-1. Vá em **Credentials** > **New**
-2. Escolha **Google Sheets OAuth2 API**
-3. Siga o fluxo OAuth2 para autenticar
-4. Salve e anote o nome da credencial
-
-#### Para MySQL:
-1. Vá em **Credentials** > **New**
-2. Escolha **MySQL**
-3. Preencha:
-   - **Host**: endereço do servidor MySQL
-   - **Database**: nome do banco de dados
-   - **User**: usuário MySQL
-   - **Password**: senha MySQL
-   - **Port**: porta (padrão: 3306)
-4. Salve e anote o nome da credencial
+```
+Telegram Trigger
+├── Tem texto? (IF)
+│   ├── false → Aviso só texto
+│   └── true
+│       ├── É comando /start? (IF)
+│       │   ├── true → Mensagem de boas-vindas
+│       │   └── false
+│       │       ├── Ação digitando (chat action)
+│       │       └── AI Agent
+│       │           ├── Cohere Chat Model (LLM)
+│       │           ├── Simple Memory (histórico)
+│       │           ├── Simple Vector Store + Embeddings Cohere (RAG)
+│       │           └── MySQL Tool (dados do funcionário)
+│       │               ├── Success → Send message + Log Conversas (Sheets)
+│       │               └── Error → Mensagem de erro
+```
 
 ---
 
-### Passo 2: Ajuste os Placeholders (Opcional)
+## 🛠️ Stack e Integrações
 
-**ATENÇÃO:** Os placeholders de IDs (credential IDs, webhook IDs, version IDs, instance IDs e workflow IDs) serão **gerados automaticamente** pelo n8n quando você importar o workflow. Você NÃO precisa substituí-los manualmente antes de importar.
-
-**O que você DEVE substituir manualmente (se necessário):**
-- `YOUR_GOOGLE_SHEET_ID` - ID da sua planilha Google Sheets (apenas se você já tiver uma planilha específica)
-
-**O que será configurado automaticamente ao importar:**
-- Todos os IDs de credenciais serão mapeados para suas credenciais configuradas no n8n
-- Os webhook IDs serão gerados automaticamente
-- Os IDs de versão, instância e workflow serão criados pelo n8n
-
----
-
-### Passo 3: Importe o Workflow
-
-1. No n8n, clique em **Workflows** > **Import from File**
-2. Selecione o arquivo JSON sanitizado
-3. O n8n irá automaticamente:
-   - Gerar novos IDs únicos (workflow, version, webhooks)
-   - Solicitar que você mapeie as credenciais
-4. Após importar, configure as credenciais em cada node:
-   - Clique no node
-   - Selecione a credencial apropriada do dropdown
-   - Salve o workflow
+| Tecnologia | Uso |
+|---|---|
+| **n8n** | Orquestração do fluxo |
+| **Telegram Bot API** | Interface com o usuário |
+| **Cohere** | LLM (geração de respostas) + Embeddings (RAG) |
+| **Simple Vector Store** | Armazenamento vetorial do manual de RH |
+| **MySQL** | Base de dados de funcionários (férias, banco de horas) |
+| **Google Sheets** | Log de conversas para auditoria |
 
 ---
 
-### Passo 4: Configure o Google Sheet (Final-Melhorado apenas)
+## 📁 Estrutura do Repositório
 
-Se você ainda não tem uma planilha, crie uma com as seguintes colunas:
-- `timestamp`
-- `chat_id`
-- `pergunta`
-- `resposta`
-- `status`
-
-Copie o ID da planilha da URL e substitua `YOUR_GOOGLE_SHEET_ID` no node "Log Conversas".
+```
+hr-buddy-rag-agent/
+├── Alura-aula1.json                       # Workflow de ingestão de documentos (Vector Store)
+├── Final-Melhorado-PROJETOFINAL.json      # Workflow principal do agente HR Buddy
+└── README.md
+```
 
 ---
 
-### Passo 5: Configure o Banco MySQL (Final-Melhorado apenas)
+## 🚀 Como usar
 
-Crie uma tabela `funcionarios` com a seguinte estrutura mínima:
+### Pré-requisitos
+
+- Instância do n8n (self-hosted ou cloud)
+- Conta na [Cohere](https://dashboard.cohere.com/api-keys) (free tier disponível)
+- Bot do Telegram criado via [@BotFather](https://t.me/botfather)
+- Banco MySQL com tabela de funcionários
+- Planilha no Google Sheets para logs
+
+### Passo 1 — Configure as credenciais no n8n
+
+Antes de importar, crie as seguintes credenciais em **Settings > Credentials**:
+
+| Credencial | Como obter |
+|---|---|
+| Telegram API | Token gerado pelo @BotFather |
+| Cohere API | [dashboard.cohere.com/api-keys](https://dashboard.cohere.com/api-keys) |
+| Google Sheets OAuth2 | Google Cloud Console |
+| MySQL | Host, porta, usuário, senha e nome do banco |
+
+### Passo 2 — Configure o banco MySQL
+
 ```sql
 CREATE TABLE funcionarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -144,39 +101,37 @@ CREATE TABLE funcionarios (
 );
 ```
 
----
+### Passo 3 — Configure o Google Sheets
 
-## ⚠️ Observações Importantes
+Crie uma planilha com as colunas: `timestamp`, `chat_id`, `pergunta`, `resposta`, `status`.
 
-1. **Webhook IDs** são gerados automaticamente pelo n8n ao importar o workflow. Não é necessário substituí-los manualmente.
+Copie o ID da planilha da URL e substitua no node **Log Conversas**.
 
-2. **Instance ID** é único para cada instalação do n8n. Pode ser encontrado em **Configurações > Sobre**.
+### Passo 4 — Importe os workflows
 
-3. **Credential IDs** são gerados quando você cria credenciais no n8n. Ao importar o workflow, você será solicitado a mapear as credenciais.
-
-4. Os **nomes das credenciais** (`name`) são apenas descritivos e podem ser alterados livremente.
-
-5. Para o workflow **Final-Melhorado**, certifique-se de que o bot do Telegram está configurado para receber webhooks através do n8n.
+1. Importe primeiro o `Alura-aula1.json` — ele carrega os documentos no Vector Store
+2. Execute-o uma vez para popular os embeddings
+3. Importe o `Final-Melhorado-PROJETOFINAL.json`
+4. Mapeie as credenciais em cada node
+5. Ative o workflow
 
 ---
 
 ## 🔐 Segurança
 
-- **NUNCA** compartilhe os arquivos JSON originais (não sanitizados) publicamente
-- Mantenha suas API Keys seguras e nunca as comite no Git
-- Use variáveis de ambiente quando possível
-- Revogue e gere novas keys se houver exposição acidental
+Os arquivos JSON neste repositório foram sanitizados — todas as credenciais, tokens e IDs sensíveis foram removidos antes do commit. Nunca suba arquivos JSON originais exportados do n8n sem sanitizar antes.
 
 ---
 
-## 📞 Suporte
+## 👩‍💻 Autora
 
-Se encontrar problemas:
-1. Verifique se todas as credenciais estão configuradas corretamente
-2. Teste cada node individualmente
-3. Verifique os logs de execução do n8n
-4. Certifique-se de que os webhooks do Telegram estão ativos
+**Tissiany Delmiro** — Desenvolvedora Frontend com foco em automação e IA
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Tissiany%20Delmiro-blue?style=flat&logo=linkedin)](https://linkedin.com/in/tissiany-delmiro)
+[![GitHub](https://img.shields.io/badge/GitHub-TissianyDelmiro-black?style=flat&logo=github)](https://github.com/TissianyDelmiro)
 
 ---
 
-**Última atualização:** 2026-07-05
+## 📄 Licença
+
+MIT
